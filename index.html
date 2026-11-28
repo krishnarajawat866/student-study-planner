@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple student study planner to organize tasks, classes, exams and assignments.">
+  <title>StudySpace | Student Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="StudySpace home">
+        <span class="brand-mark">S</span><span>study<span class="brand-light">space</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#tasks"><span class="nav-icon">✓</span> My tasks</a>
+        <a class="nav-link" href="#timetable"><span class="nav-icon">▤</span> Timetable</a>
+        <a class="nav-link" href="#exams"><span class="nav-icon">◷</span> Exams</a>
+        <a class="nav-link" href="#assignments"><span class="nav-icon">▧</span> Assignments</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="focus-card">
+          <div class="focus-icon">✦</div>
+          <strong>Small steps, big results.</strong>
+          <p>Stay consistent. Your future self will thank you.</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button"><span id="themeIcon">☾</span><span id="themeText">Dark mode</span></button>
+        <div class="profile">
+          <div class="avatar">S</div>
+          <div><strong>Student</strong><small>College workspace</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" type="button">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button" id="topThemeToggle" aria-label="Toggle theme" type="button">☾</button>
+          <div class="top-avatar">S</div>
+        </div>
+      </header>
+
+      <section class="page-section" id="dashboard">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="greeting">YOUR PERSONAL STUDY SPACE</p>
+            <h1>Good day, Student <span class="wave">✦</span></h1>
+            <p class="muted">A little progress each day adds up to big results.</p>
+          </div>
+          <button class="primary-button" id="quickAddTask" type="button"><span>＋</span> Add a task</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon purple">✓</span><span class="stat-caption">TASKS TODAY</span></div>
+            <div class="stat-value" id="tasksToday">0</div>
+            <div class="stat-foot"><span class="positive" id="tasksDone">0 completed</span><span>· Keep going</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon blue">◷</span><span class="stat-caption">UPCOMING EXAMS</span></div>
+            <div class="stat-value" id="examCount">0</div>
+            <div class="stat-foot">Exams on your calendar</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon orange">▧</span><span class="stat-caption">ASSIGNMENTS</span></div>
+            <div class="stat-value" id="assignmentCount">0</div>
+            <div class="stat-foot">Still to be completed</div>
+          </article>
+          <article class="stat-card progress-stat">
+            <div class="stat-top"><span class="stat-icon green">↗</span><span class="stat-caption">DAILY PROGRESS</span></div>
+            <div class="stat-value"><span id="progressPercent">0</span><small>%</small></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="stat-foot">Tasks completed today</div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel task-panel" id="tasks">
+            <div class="panel-heading">
+              <div><p class="eyebrow">STAY ON TRACK</p><h2>Today's tasks</h2></div>
+              <button class="text-button" id="viewAllTasks" type="button">View all <span>→</span></button>
+            </div>
+            <div class="task-filters" role="group" aria-label="Filter tasks">
+              <button class="filter-button active" data-filter="all" type="button">All</button>
+              <button class="filter-button" data-filter="pending" type="button">Pending</button>
+              <button class="filter-button" data-filter="completed" type="button">Completed</button>
+            </div>
+            <div id="taskList" class="task-list"></div>
+            <div class="empty-state" id="taskEmpty" hidden>
+              <div class="empty-icon">✦</div><strong>No tasks here yet</strong><p>Add a task and make today count.</p>
+              <button class="text-button" id="emptyAddTask" type="button">＋ Add your first task</button>
+            </div>
+          </section>
+
+          <section class="panel progress-panel">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR MOMENTUM</p><h2>Daily progress</h2></div><span class="soft-badge">Today</span></div>
+            <div class="progress-circle-wrap">
+              <div class="progress-circle" id="progressCircle"><div><strong id="circlePercent">0%</strong><small>completed</small></div></div>
+            </div>
+            <p class="progress-message" id="progressMessage">Every task you finish is a win.</p>
+            <div class="mini-stats"><div><span class="dot dot-done"></span>Completed <strong id="miniDone">0</strong></div><div><span class="dot dot-pending"></span>Remaining <strong id="miniPending">0</strong></div></div>
+          </section>
+        </div>
+
+        <div class="lower-grid">
+          <section class="panel" id="timetable">
+            <div class="panel-heading"><div><p class="eyebrow">PLAN YOUR WEEK</p><h2>Class timetable</h2></div><button class="text-button" id="addClassButton" type="button">＋ Add class</button></div>
+            <div class="timetable-wrap"><table class="timetable"><thead><tr><th>DAY</th><th>CLASS</th><th>TIME</th><th>ROOM</th><th></th></tr></thead><tbody id="timetableBody"></tbody></table></div>
+            <div class="empty-inline" id="timetableEmpty" hidden>No classes added. Use “Add class” to build your timetable.</div>
+          </section>
+          <section class="panel upcoming-panel" id="exams">
+            <div class="panel-heading"><div><p class="eyebrow">BE PREPARED</p><h2>Upcoming exams</h2></div><button class="text-button" id="addExamButton" type="button">＋ Add exam</button></div>
+            <div id="examList" class="exam-list"></div>
+            <div class="empty-inline" id="examEmpty" hidden>No exams added yet.</div>
+          </section>
+        </div>
+
+        <section class="panel assignments-panel" id="assignments">
+          <div class="panel-heading"><div><p class="eyebrow">DEADLINES MADE SIMPLE</p><h2>Assignment tracker</h2></div><button class="primary-button small-button" id="addAssignmentButton" type="button">＋ Add assignment</button></div>
+          <div class="assignment-list" id="assignmentList"></div>
+          <div class="empty-inline" id="assignmentEmpty" hidden>No assignments yet. Add one to track your deadlines.</div>
+        </section>
+
+        <footer class="footer"><span>Made for focused minds <span class="footer-heart">♥</span></span><span>STUDYSPACE · STUDENT PLANNER</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Reusable modal for adding and editing items -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">MAKE A PLAN</p><h2 id="modalTitle">Add task</h2></div><button class="close-button" id="closeModal" type="button" aria-label="Close dialog">×</button></div>
+      <form id="itemForm">
+        <div id="formFields"></div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="modal-actions"><button class="secondary-button" id="cancelModal" type="button">Cancel</button><button class="primary-button" type="submit" id="saveItem">Save item</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
